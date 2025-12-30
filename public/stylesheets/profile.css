@@ -1,0 +1,405 @@
+
+
+body {
+  font-family: Arial, sans-serif;
+   background-image: url("/images/bg2.png");
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 999;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  flex: 1; 
+  display: flex;
+  justify-content: center;
+}
+
+.nav-brand fa-solid fa-crown{
+  color: yellow;
+}
+.nav-brand p {
+  margin: 0;
+  cursor: default;
+  transition: opacity 0.3s ease;
+}
+
+.nav-brand p:hover {
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6),
+               0 0 16px rgba(255, 215, 0, 0.5),
+               0 0 24px rgba(255, 215, 0, 0.4);
+}
+
+#k-lett, #y-lett {
+  color: rgb(255, 215, 0);
+  font-size: larger;
+  font-weight: 400;
+  text-shadow: 1px 1px 2px #000, 0 0 10px #1d3ede;
+}
+
+.logout-btn {
+  background-color: #e63946;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c92230;
+}
+
+
+.container {
+  max-width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 9px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 400px;
+}
+.card:hover {
+  box-shadow: 0 0 24px rgb(245, 245, 245), 0 0 32px rgb(255, 255, 255) ;
+  border: 1px solid  rgb(255, 255, 255) ;
+}
+
+
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-picture:hover {
+  transform: scale(1.04); 
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.6), 0 0 30px rgba(255, 215, 0, 0.3);
+}
+.edit-icon-img {
+  position: absolute;
+  bottom: -48px;     
+  right: -2px;      
+  width: 28px;
+  height: 28px;
+  background-color: white;
+  padding: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.3s ease-in-out;
+}
+
+.profile-picture-container:hover .edit-icon-img {
+  opacity: 1;
+  transform: scale(0.2 );
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-size: 24px;
+  margin: 0;
+}
+
+.username {
+  font-size: 18px;
+  color: #777;
+  margin: 10px 0;
+}
+
+.tagline,
+.description {
+  color: #555;
+  margin: 10px 0;
+}
+
+.upload-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.upload-label {
+  font-size: 14px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.upload-input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+}
+
+.caption-input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #333;
+}
+
+.upload-btn {
+  position: relative;
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: 'Arial', sans-serif;
+  color: rgb(2, 107, 193) ;
+  background: transparent;
+  border: 2px solid #000;
+  border-radius: 30px;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.upload-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgb(250, 226, 92);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.upload-btn:hover::before {
+  transform: translateY(0%);
+}
+
+.upload-btn:hover {
+  color: rgb(0, 0, 0);
+}
+
+
+#card2{
+     display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: white;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 400px;
+}
+#card2:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(255, 215, 0, 0.3); 
+  border: 1px solid rgba(255, 215, 0, 0.4);
+}
+#cardbody2{
+     text-decoration: none;
+}
+
+.uploadedcard{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  
+}
+
+
+.rickroll {
+  position: relative;
+  font-size: 17px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1em 2.5em;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6em;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  color: black;
+  background-color: rgb(24, 104, 224);
+  margin: 10px;
+}
+
+.rickroll:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.button {
+  --main-focus: #2d8cf0;
+  --font-color: #323232;
+  --bg-color-sub: #f90606;
+  --bg-color: #eee;
+  --main-color: #323232;
+  position: relative;
+  width: 150px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border: 2px solid var(--main-color);
+  box-shadow: 4px 4px var(--main-color);
+  background-color: var(--bg-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.button, .button__icon, .button__text {
+  transition: all 0.3s;
+}
+
+.button .button__text {
+  transform: translateX(33px);
+  color: var(--font-color);
+  font-weight: 600;
+}
+
+.button .button__icon {
+  position: absolute;
+  transform: translateX(109px);
+  height: 100%;
+  width: 39px;
+  background-color: var(--bg-color-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button .svg {
+  width: 20px;
+  fill: var(--main-color);
+}
+
+.button:hover {
+  background: var(--bg-color);
+}
+
+.button:hover .button__text {
+  color: transparent;
+}
+
+.button:hover .button__icon {
+  width: 148px;
+  transform: translateX(0);
+}
+
+.button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px var(--main-color);
+}
+
+.feedbutton {
+  background-color: #e7e7e7;
+  color: rgb(0, 0, 0);
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.feedbutton::before,
+.feedbutton::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgb(0, 57, 136);
+  border-radius: 50%;
+  opacity: 0;
+  right: 0;
+  bottom: 0;
+  transform: translate(100%, -25%);
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.feedbutton:hover::before {
+  opacity: 0.15;
+  transform: translate(50%, 0) scale(0.9);
+}
+
+.feedbutton:hover::after {
+  opacity: 0.15;
+  transform: translate(50%, 0) scale(1.1);
+}
